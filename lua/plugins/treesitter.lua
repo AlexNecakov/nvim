@@ -1,7 +1,7 @@
 return {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
-    branch = 'master',
+    branch = 'main',
     config = function()
         require("nvim-treesitter.parsers").get_parser_configs()
 
