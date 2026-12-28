@@ -5,6 +5,12 @@ return {
     config = function()
         local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
 
+        vim.filetype.add({
+            extension = {
+                hlsl = "hlsl",
+                slang = "shaderslang",
+            }
+        })
         require("nvim-treesitter.configs").setup({
             ensure_installed = {
                 "c",

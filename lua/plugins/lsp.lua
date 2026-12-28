@@ -116,6 +116,12 @@ return {
             },
         }
         vim.lsp.enable('sourcekit')
+        vim.filetype.add({
+            extension = {
+                hlsl = "hlsl",
+                slang = "shaderslang",
+            }
+        })
 
         local luasnip = require("luasnip")
         cmp.setup({
