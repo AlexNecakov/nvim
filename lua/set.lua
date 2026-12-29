@@ -30,17 +30,12 @@ vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 vim.opt.updatetime = 250
 
-vim.g.netrw_banner = 0
-vim.g.netrw_winsize = 25
-vim.g.netrw_browse_split = 0
-vim.g.netrw_liststyle = 1
-vim.g.netrw_sizestyle = "H"
-
 vim.g.loaded_ruby_provider = 0
 vim.g.loaded_perl_provider = 0
 
+vim.opt.undodir = vim.fn.stdpath("data") .. "/undodir"
+
 if vim.fn.has('win32') == 1 then
-    vim.opt.undodir = os.getenv("USERPROFILE") .. "/.vim/undodir"
     vim.o.shell = 'pwsh'
     vim.o.shellcmdflag =
     '-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;'
@@ -48,6 +43,4 @@ if vim.fn.has('win32') == 1 then
     vim.o.shellpipe = '2>&1 | Out-File -Encoding UTF8 %s; exit $LastExitCode'
     vim.o.shellquote = ''
     vim.o.shellxquote = ''
-else
-    vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
 end

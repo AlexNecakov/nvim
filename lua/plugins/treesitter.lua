@@ -1,18 +1,7 @@
-return {
-    "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",
-    branch = 'main',
-    config = function()
-        require("nvim-treesitter.parsers").get_parser_configs()
-
-        vim.filetype.add({
-            extension = {
-                hlsl = "hlsl",
-                slang = "shaderslang",
-            }
+        require("nvim-treesitter").setup({
+            install_dir = vim.fn.stdpath("data") .. '/site'
         })
-        require("nvim-treesitter.configs").setup({
-            ensure_installed = {
+        require('nvim-treesitter').install {
                 "c",
                 "cpp",
                 "css",
@@ -25,19 +14,10 @@ return {
                 "markdown",
                 "typescript",
                 "xml",
-            },
+            }
+            vim.api.nvim_create_autocmd('FileType', {
+  pattern = { '<filetype>' },
+  callback = function() vim.treesitter.start() end,
+})
 
-            sync_install = false,
-            auto_install = true,
-            indent = {
-                enable = true
-            },
-            highlight = {
-                enable = true,
-                additional_vim_regex_highlighting = { "markdown" },
-            },
-            modules = {},
-            ignore_install = {},
-        })
-    end
-}
+vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
