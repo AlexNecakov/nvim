@@ -57,6 +57,33 @@ if is_windows then
     })
 end
 
+vim.lsp.config("lua_ls", {
+    settings = {
+        Lua = {
+            runtime = {
+                version = "LuaJIT",
+            },
+
+            diagnostics = {
+                globals = {
+                    "vim",
+                },
+            },
+
+            workspace = {
+                library = {
+                    vim.env.VIMRUNTIME,
+                },
+                checkThirdParty = false,
+            },
+
+            telemetry = {
+                enable = false,
+            },
+        },
+    },
+})
+
 vim.lsp.config("sourcekit", {
     capabilities = vim.tbl_deep_extend("force", {}, capabilities, {
         workspace = {
