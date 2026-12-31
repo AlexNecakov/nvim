@@ -95,19 +95,10 @@ vim.lsp.config("sourcekit", {
     filetypes = { "swift" },
 })
 
-require("mason-lspconfig").setup({
-    ensure_installed = {
-        "clangd",
-        "lua_ls",
-        "html",
-    },
-
-    automatic_enable = {
-        "clangd",
-        "lua_ls",
-        "html",
-    },
-})
+require("mason-lspconfig").setup({})
+for _, server in ipairs(require("mason-lspconfig").get_installed_servers()) do
+    vim.lsp.enable(server)
+end
 
 vim.lsp.enable("sourcekit")
 
